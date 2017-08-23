@@ -1,0 +1,55 @@
+<p style="color:rgb(51,51,51); line-height:26px"><span style="font-family:Microsoft YaHei; font-size:14px">发送邮件：</span></p>
+<p style="color:rgb(51,51,51); font-family:Arial; font-size:14px; line-height:26px">
+<span style="font-family:'Microsoft YaHei'; font-size:14px">[root@iZ23whn33jnZ log]# echo '这是邮件标题' | mail -s "这是邮件内容" 9xxxxxx@qq.com</span><br>
+</p>
+<p style="color:rgb(51,51,51); font-family:Arial; font-size:14px; line-height:26px">
+<span style="font-family:'Microsoft YaHei'; font-size:14px">出现异常：</span></p>
+<p style="color:rgb(51,51,51); font-family:Arial; font-size:14px; line-height:26px">
+<span style="font-family:'Microsoft YaHei'; font-size:14px">[root@iZ23whn33jnZ log]# send-mail: fatal: parameter inet_interfaces: no local interface found for ::1<br>
+</span></p>
+<p style="color:rgb(51,51,51); font-family:Arial; font-size:14px; line-height:26px">
+<span style="font-family:'Microsoft YaHei'; font-size:14px"><br>
+</span></p>
+<p style="color:rgb(51,51,51); font-family:Arial; font-size:14px; line-height:26px">
+查看centos中的postfix日志</p>
+<p style="color:rgb(51,51,51); font-family:Arial; font-size:14px; line-height:26px">
+more &nbsp;/var/log/maillog<br>
+</p>
+<p style="color:rgb(51,51,51); font-family:Arial; font-size:14px; line-height:26px">
+postfix: fatal: parameter inet_interfaces: no local interface found for ::1<br>
+</p>
+<p style="color:rgb(51,51,51); font-family:Arial; font-size:14px; line-height:26px">
+<br>
+</p>
+<p style="color:rgb(51,51,51); font-family:Arial; font-size:14px; line-height:26px">
+vi &nbsp;/etc/postfix/main.cf<br>
+</p>
+<p style="color:rgb(51,51,51); font-family:Arial; font-size:14px; line-height:26px">
+<br>
+</p>
+<p style="color:rgb(51,51,51); font-family:Arial; font-size:14px; line-height:26px">
+</p>
+<p style="font-size:14px; margin-top:15px; margin-bottom:15px; padding-top:0px; padding-bottom:0px; color:rgb(68,68,68); font-family:'microsoft yahei',verdana,arial; line-height:24px">
+发现配置为：</p>
+<p style="font-size:14px; margin-top:15px; margin-bottom:15px; padding-top:0px; padding-bottom:0px; color:rgb(68,68,68); font-family:'microsoft yahei',verdana,arial; line-height:24px">
+inet_interfaces = localhost</p>
+<p style="font-size:14px; margin-top:15px; margin-bottom:15px; padding-top:0px; padding-bottom:0px; color:rgb(68,68,68); font-family:'microsoft yahei',verdana,arial; line-height:24px">
+inet_protocols = all</p>
+<p style="font-size:14px; margin-top:15px; margin-bottom:15px; padding-top:0px; padding-bottom:0px; color:rgb(68,68,68); font-family:'microsoft yahei',verdana,arial; line-height:24px">
+改成：</p>
+<p style="font-size:14px; margin-top:15px; margin-bottom:15px; padding-top:0px; padding-bottom:0px; color:rgb(68,68,68); font-family:'microsoft yahei',verdana,arial; line-height:24px">
+inet_interfaces = all</p>
+<p style="font-size:14px; margin-top:15px; margin-bottom:15px; padding-top:0px; padding-bottom:0px; color:rgb(68,68,68); font-family:'microsoft yahei',verdana,arial; line-height:24px">
+inet_protocols = all</p>
+<span style="color:rgb(51,51,51); font-family:Arial; font-size:14px; line-height:26px"><br>
+</span><span style="color:rgb(51,51,51); font-family:Arial; font-size:14px; line-height:26px"></span>
+<p style="color:rgb(51,51,51); font-family:Arial; font-size:14px; line-height:26px">
+重新启动</p>
+<p style="color:rgb(51,51,51); font-family:Arial; font-size:14px; line-height:26px">
+service postfix start<br>
+</p>
+<p style="color:rgb(51,51,51); font-family:Arial; font-size:14px; line-height:26px">
+<br>
+</p>
+<p style="color:rgb(51,51,51); font-family:Arial; font-size:14px; line-height:26px">
+OK！</p>
