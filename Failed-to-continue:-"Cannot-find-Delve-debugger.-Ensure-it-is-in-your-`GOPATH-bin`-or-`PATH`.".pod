@@ -1,0 +1,6 @@
+<p>If you run</p>
+<pre><code>go get github.com/derekparker/delve/cmd/dlv
+</code></pre>
+<p>it will build dlv.exe and copy it into your %GOPATH%\bin directory.</p>
+<p>Once that works, you would have to add %GOPATH%\bin directory to you PATH so VSCode (and other programs) can find dlv.exe. Alternatively you could copy dlv.exe from %GOPATH%\bin into another directory that is already in your PATH.</p>
+<p>Alex</p>
