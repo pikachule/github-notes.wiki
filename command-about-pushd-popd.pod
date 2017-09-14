@@ -1,0 +1,71 @@
+<td class="answercell">
+    <div class="post-text" itemprop="text">
+<p><a href="http://www.gnu.org/software/bash/manual/html_node/Directory-Stack-Builtins.html#Directory-Stack-Builtins"><code>pushd</code></a>, <a href="http://www.gnu.org/software/bash/manual/html_node/Directory-Stack-Builtins.html#Directory-Stack-Builtins"><code>popd</code></a>, and <a href="http://www.gnu.org/software/bash/manual/html_node/Directory-Stack-Builtins.html#Directory-Stack-Builtins"><code>dirs</code></a> are shell builtins which allow you manipulate the <a href="http://www.gnu.org/software/bash/manual/html_node/The-Directory-Stack.html#The-Directory-Stack">directory stack</a>. This can be used to change directories but return to the directory from which you came.</p>
+
+<h2>For example</h2>
+
+<h3>start up with the following directories:</h3>
+
+<pre><code>$ ls
+dir1  dir2  dir3
+</code></pre>
+
+<h3>pushd to dir1</h3>
+
+<pre><code>$ pushd dir1
+~/somedir/dir1 ~/somedir
+$ dirs
+~/somedir/dir1 ~/somedir
+</code></pre>
+
+<p><code>dirs</code> command confirms that we have 2 directories on the stack now. <code>dir1</code> and the original dir, <code>somedir</code>.</p>
+
+<h3>pushd to ../dir3 (because we're inside <code>dir1</code> now)</h3>
+
+<pre><code>$ pushd ../dir3
+~/somedir/dir3 ~/somedir/dir1 ~/somedir
+$ dirs
+~/somedir/dir3 ~/somedir/dir1 ~/somedir
+$ pwd
+/home/saml/somedir/dir3
+</code></pre>
+
+<p><code>dirs</code> shows we have 3 directories in the stack now. <code>dir3</code>, <code>dir1</code>, and <code>somedir</code>. Notice the direction. Every new directory is getting added to the left. When we start poping directories off, they'll come from the left as well.</p>
+
+<h3>manually change directories to <code>../dir2</code></h3>
+
+<pre><code>$ cd ../dir2
+$ pwd
+/home/saml/somedir/dir2
+</code></pre>
+
+<h3>Now start popping directories</h3>
+
+<pre><code>$ popd
+~/somedir/dir1 ~/somedir
+$ pwd
+/home/saml/somedir/dir1
+</code></pre>
+
+<p>Notice we popped back to <code>dir1</code>.</p>
+
+<h3>Pop again...</h3>
+
+<pre><code>$ popd
+~/somedir    
+$ pwd
+/home/saml/somedir
+</code></pre>
+
+<p>And we're back where we started, <code>somedir</code>.</p>
+
+<p>Might get a little confusing, but the head of the stack is the directory that you're currently in. Hence when we get back to <code>somedir</code>, even though <code>dirs</code> shows this:</p>
+
+<pre><code>$ dirs
+~/somedir
+</code></pre>
+
+<p>Our stack is infact empty.</p>
+
+<pre><code>$ popd
+bash: popd: directory stack empty</code></pre></div></td>
