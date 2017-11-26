@@ -1,0 +1,5 @@
+I found out why it wasn't throwing an error for me. You have to do the following after creating you medoo db object in order for insert errors to be thrown:
+
+```
+$db->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+```
