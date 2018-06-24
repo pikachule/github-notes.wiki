@@ -1,0 +1,1 @@
+start/min  C:\JPOP_JOB\RunJobs.bat&exit
